@@ -11,7 +11,8 @@ COPY package*.json ./
 RUN npm ci
 
 COPY . .
-RUN npm run build
+# The app opens its SQLite file at build time; give it an empty data dir.
+RUN mkdir -p data && npm run build
 
 # Prune to production deps
 RUN npm prune --omit=dev
