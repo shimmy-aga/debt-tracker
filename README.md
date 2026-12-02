@@ -29,14 +29,9 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Releases
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Every green push to `main` publishes `ghcr.io/shimmy-aga/debt-tracker:main` (staging follows it) and `sha-<commit>`. Prod follows `:stable`: run **Actions → release** (or push a `v*` tag) to move it to an already-built commit; pick an older commit to roll back. See [Optidigi/infra](https://github.com/Optidigi/infra) "Release channels".
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
-## Deployment
-
-CI builds `ghcr.io/shimmy-aga/debt-tracker` on every push to `main`, tagged `sha-<commit>` and `main`.
 Deployment config (hostname, data path, secrets) lives in the Optidigi infra repo, not here.
 Runtime needs `NEXTAUTH_SECRET` and `NEXTAUTH_URL`; SQLite data is stored in `/data`.
