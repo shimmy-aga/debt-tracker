@@ -1,37 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# debt-tracker
 
-## Getting Started
+A small Next.js app to track a debt and its payments: log in, see the balance and payment history,
+record payments, and get notifications.
 
-First, run the development server:
+## Tech stack
+
+- Next.js 16 (App Router) · React 19 · TypeScript, run by a custom `server.js`
+- SQLite (`better-sqlite3`), one file
+- Auth.js (`next-auth` v5) with username + password (bcrypt)
+- Tailwind CSS 4, shadcn/ui
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev               # http://localhost:3000
+node scripts/seed.js      # create the schema and a first user (edit the script first)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Without `DB_PATH` the database is `./data/debt.db`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command | Description |
+|---|---|
+| `npm run dev` | Dev server (`server.js`) |
+| `npm run build` | Production build |
+| `npm run start` | Production server |
+| `npm run lint` | Lint |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Configuration
 
-## Learn More
+| Variable | Description |
+|---|---|
+| `NEXTAUTH_SECRET` | Session signing secret (required in production) |
+| `NEXTAUTH_URL` | Public URL of the app |
+| `DB_PATH` | SQLite file (default `./data/debt.db`; in the container `/data/debt.db`) |
+| `PORT` | Listen port (default 3000) |
 
-To learn more about Next.js, take a look at the following resources:
+## Project structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/app/        routes: page, login, api/{auth,debt,payments,notifications}
+src/components/ UI
+src/lib/        db, auth, helpers
+scripts/        seed.js
+server.js       production/dev server
+```
 
 ## Releases
 
 Every green push to `main` publishes `ghcr.io/shimmy-aga/debt-tracker:main` (staging follows it) and `sha-<commit>`. Prod follows `:stable`: run **Actions → release** (or push a `v*` tag) to move it to an already-built commit; pick an older commit to roll back. See [Optidigi/infra](https://github.com/Optidigi/infra) "Release channels".
 
-Deployment config (hostname, data path, secrets) lives in the Optidigi infra repo, not here.
-Runtime needs `NEXTAUTH_SECRET` and `NEXTAUTH_URL`; SQLite data is stored in `/data`.
+Deployment config (hostname, data path, secrets) lives in the Optidigi infra repo, not here; the database is in
+`/data` inside the container. `ecosystem.config.js` is from the old pm2 setup and is not used.
