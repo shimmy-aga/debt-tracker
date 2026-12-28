@@ -12,4 +12,4 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 Keep the `image` workflow's `build` check on PRs, merge queue commits and `main`. Run `tests/verify-image.sh` against the final image with disposable SQLite volumes. Keep coverage for synthetic login, read and write permissions, debt creation, the prior schema, container replacement and restore into a fresh volume. Keep the prior schema fixture available when changing SQLite initialization.
 
-To try Debt Tracker by hand, run it locally from this repo. Releasing and rollback are in the [README](README.md#releases).
+To try Debt Tracker by hand, run it locally from this repo. Merging to `main` releases to production by itself; releases and rollback are in the [README](README.md#releases).
