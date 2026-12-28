@@ -22,7 +22,9 @@ try {
   async function login(username, checkWrongPassword = false) {
     const page = await browser.newPage({ baseURL });
     page.setDefaultTimeout(10_000);
-    await page.goto("/login");
+    // Wait for the page's first session request: an answer from before the login that arrives after it
+    // sends the browser back to /login.
+    await page.goto("/login", { waitUntil: "networkidle" });
     await page.getByLabel("Username").fill(username);
     const passwordField = page.getByLabel("Password");
     const submit = page.getByRole("button", { name: "Sign in", exact: true });
