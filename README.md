@@ -66,10 +66,9 @@ The check uses disposable volumes and generated credentials. It binds to `127.0.
 
 ## Releases
 
-Merge to `main` and CI tests and builds the image. **Actions → release** (or, for a new release, a `v*` tag) puts it in production,
-normally within about 10 minutes. To roll back, run it again with an older `commit`.
-On weekdays a single merged Renovate lockfile update is released by itself; a rollback pauses that until you release current `main`.
-[Releases, deploys and rollback](https://github.com/optidigi/infra#release-channels)
+Merging to `main` puts it in production: once CI has built and tested the image, it is released by itself and the server
+deploys it about 10 minutes later. To roll back, run **Actions → release** with an older `commit`; that pauses automatic
+releases until you release current `main` by hand. [Releases, deploys and rollback](https://github.com/optidigi/infra#release-channels)
 
 Deployment config (hostname, data path, secrets) lives in the Optidigi infra repo, not here; the database is in
 `/data` inside the container.
